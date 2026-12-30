@@ -46,7 +46,7 @@ function ThemeSwitch() {
 
 const tabs = [
   ['beranda', 'Beranda'], ['layanan', 'Layanan'], ['jalur', 'Rute'],
-  ['berita', 'Berita'], ['komersial', 'Komersial'], ['career', 'Career'],
+  ['berita', 'Berita'], ['komersial', 'Komersial'], ['career', 'Karier'],
 ]
 const profile = [
   ['profil', 'Profil Perusahaan'], ['sejarah', 'Sejarah'], ['visi', 'Visi Misi'],
@@ -131,7 +131,7 @@ function Header() {
       <div className="actions">
         <ThemeSwitch />
         <a className="map-btn" href="/peta-jaringan.pdf" target="_blank" rel="noreferrer">
-          <Icon name="map" size={18} /> Peta jaringan
+          <Icon name="map" size={16} /> Peta jaringan
         </a>
         <button ref={trigger} className="icon-btn menu-btn" aria-label="Menu navigasi" aria-expanded={open}
           aria-controls="navigation" onClick={() => open ? closeMenus() : setOpen(true)}>
@@ -144,14 +144,14 @@ function Header() {
           onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setAboutOpen(false) }}>
           <button ref={aboutTrigger} aria-expanded={aboutOpen} aria-controls="links-tentang"
             aria-current={aboutActive ? 'location' : undefined} onClick={() => setAboutOpen(!aboutOpen)}>
-            Tentang <Icon name="expand" size={15} />
+            Tentang <Icon name="expand" size={16} />
           </button>
           <div id="links-tentang" className="submenu" inert={!aboutOpen}>
             <div>{aboutLinks.map(link)}</div>
           </div>
         </div>
         <a className="mobile-map" href="/peta-jaringan.pdf" target="_blank" rel="noreferrer">
-          <Icon name="map" size={18} /> Peta jaringan
+          <Icon name="map" size={16} /> Peta jaringan
         </a>
       </nav>
     </div>

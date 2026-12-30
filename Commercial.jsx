@@ -13,8 +13,7 @@ export function Commercial() {
   return <section id="komersial">
     <div className="wrap showcase">
       <div>
-        <span className="eyebrow" id="kerja-sama">Komersial</span>
-        <h2>Bawa merek Anda berkeliling Jogja.</h2>
+        <h2 id="kerja-sama">Beriklan di Trans Jogja</h2>
         <p>Pasang iklan di bus Trans Jogja yang melintasi kawasan kampus, pusat belanja, dan destinasi wisata. Ceritakan wilayah sasaran dan periode kampanye Anda kepada kami.</p>
         <a className="cta" href={links.office[2].href + '?subject=Proposal%20branding%20Trans%20Jogja'}>Minta proposal branding <Icon name="external" size={16} /></a>
       </div>

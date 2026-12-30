@@ -1,44 +1,42 @@
 .split {
   display:grid;
   grid-template-columns:minmax(0, .85fr) minmax(0, 1.3fr);
-  column-gap:8%;
+  column-gap:48px;
   align-items:start;
 }
-.split h2,.download h2 {margin:0;font-size:clamp(38px,4.3vw,64px);letter-spacing:-.032em;word-spacing:.05em}
 .split p,.download p {line-height:1.7}
-.split h2 + p,.download p {margin-top:22px;font-size:clamp(17px,1.3vw,20px);max-width:36ch}
+.split h2 + p,.download p {margin-top:24px;font-size:clamp(17px,1.3vw,20px);max-width:36ch}
 .split strong {color:var(--heading)}
 #layanan,#bantuan {background:var(--surface)}
 #info {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   align-items:start;
-  gap:48px 7%;
-  padding-block:clamp(56px,6vw,92px)
+  gap:48px;
+  padding-block:48px
 }
 .service-intro {
   grid-column:1/-1;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:28px;
+  gap:24px;
 }
-.service-intro h2 {margin:0;font-size:clamp(36px,4.3vw,64px)}
-.service-intro p {margin-top:16px;max-width:52ch;font-size:clamp(16px,1.22vw,19px)}
+.service-intro p {margin-top:16px;max-width:52ch;font-size:16px}
 .service-intro strong {color:var(--heading)}
 #tarif,#panduan {scroll-margin-top:32px}
-#panduan summary {font-size:clamp(16px,1.3vw,19px);padding-block:18px}
+#panduan summary {font-size:16px;padding-block:16px}
 .fare-info table {width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
 .fare-info th,.fare-info td {padding:16px 8px;border-bottom:1px solid var(--line)}
 .fare-info th:first-child {text-align:left;padding-left:0}
 .fare-info tr>:last-child {padding-right:0}
 .fare-info thead th {padding-top:0;color:var(--muted);font-size:14px}
 .fare-info small {display:block;font-size:14px;color:var(--muted);font-weight:500}
-.fare-info td {font-size:clamp(17px,1.5vw,22px);color:var(--heading);font-weight:800;letter-spacing:-.03em}
+.fare-info td {font-size:20px;color:var(--heading);font-weight:800;letter-spacing:-.03em}
 .fare-note {font-size:14px;margin-top:12px}
-.card-link {display:flex;align-items:center;gap:22px;flex:none;color:var(--heading);border-radius:12px}
-.card-link .inline {padding:12px 18px;border-radius:32px;background:var(--gold);color:var(--green)}
-.fan {position:relative;width:clamp(148px,15vw,218px);aspect-ratio:2.25;margin:10px}
+.card-link {display:flex;align-items:center;gap:24px;flex:none;color:var(--heading);border-radius:12px}
+.card-link .inline {padding:12px 16px;border-radius:32px;background:var(--gold);color:var(--green)}
+.fan {position:relative;width:clamp(148px,15vw,218px);aspect-ratio:2.25;margin:8px}
 .fan img {
   position:absolute;
   width:52%;
@@ -58,26 +56,26 @@
   display:flex;
   align-items:center;
   list-style:none;
-  padding-block:18px;
+  padding-block:16px;
   color:var(--heading);
-  gap:14px;
+  gap:12px;
 }
 .panel summary::-webkit-details-marker {display:none}
 .panel summary svg:last-child {margin-left:auto;transition:rotate .2s}
 .panel[open] summary svg:last-child {rotate:180deg}
-.panels summary {font-size:clamp(18px,1.55vw,23px);letter-spacing:-.025em;padding-block:26px}
-.panel-body {padding:10px 12px 24px;color:var(--muted);line-height:1.7}
+.panels summary {font-size:20px;letter-spacing:-.025em;padding-block:24px}
+.panel-body {padding:8px 12px 24px;color:var(--muted);line-height:1.7}
 .panel-body h3 {font-size:18px}
-.panel-body p + p,.panel-body h3 + p,.panel-body li + li {margin-top:10px}
-.panel-body ol,.panel-body ul {padding-left:1.4em;margin:0}
+.panel-body p + p,.panel-body h3 + p,.panel-body li + li {margin-top:8px}
+.panel-body ol,.panel-body ul {padding-left:24px;margin:0}
 .panel-body li::marker {color:var(--heading);font-weight:700}
-.panel-body h3 + ul {margin:10px 0 24px}
-.panel-body .subscriptions {padding:0;margin-bottom:28px}
-.subscriptions li {display:flex;gap:22px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0 22px}
+.panel-body h3 + ul {margin:8px 0 24px}
+.panel-body .subscriptions {padding:0;margin-bottom:24px}
+.subscriptions li {display:flex;gap:24px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0 24px}
 .subscriptions li > div {flex:1}
 .subscriptions li p {font-size:14px;margin:4px 0}
 .subscriptions img {width:28%;max-width:160px;height:auto}
-.subscriptions dl {margin:14px 0 0;display:flex;gap:10px;justify-content:space-between}
+.subscriptions dl {margin:12px 0 0;display:flex;gap:8px;justify-content:space-between}
 .subscriptions dt {font-size:13px}
 .subscriptions dd {margin:0;color:var(--heading);font-weight:750}
 #aplikasi {background:var(--green);--focus:var(--gold)}
@@ -86,24 +84,24 @@
   display:grid;
   grid-template-columns:1fr 46%;
   align-items:end;
-  gap:4%;
+  gap:48px;
   color:white;
 }
-.download > div:first-child {align-self:center;padding-block:50px}
+.download > div:first-child {align-self:center;padding-block:48px}
 .download h2 {
-  display:flex;align-items:center;gap:14px;color:inherit;
+  display:flex;align-items:center;gap:12px;color:inherit;
   font-size:clamp(25px,3.9vw,40px);font-weight:750;letter-spacing:-.035em
 }
-.download h2 img {padding:3px;background:white;border-radius:12px;flex:none}
-.download p {max-width:448px;color:#e6f4e8;font-size:16px;margin-top:18px}
-.stores {margin-top:24px;gap:10px;flex-wrap:wrap}
+.download h2 img {padding:4px;background:white;border-radius:12px;flex:none}
+.download p {max-width:448px;color:#e6f4e8;font-size:16px;margin-top:16px}
+.stores {margin-top:24px;gap:8px;flex-wrap:wrap}
 .stores a {
   background:#101513;
   color:white;
   border:1px solid #99aba3;
-  padding:0 13px;
+  padding:0 12px;
   height:47px;
-  gap:10px;
+  gap:8px;
   text-align:left;
   font-size:14px;
   border-radius:9px;
@@ -127,27 +125,27 @@
   }
 }
 #berita,#tentang {background:var(--tint)}
-#berita .split,.notice {padding-block:clamp(48px,5vw,80px)}
+#berita .split,.notice {padding-block:48px}
 .notice {align-items:center}
 .notice h2 + p {margin:0}
 #tentang details {scroll-margin-top:12px}
-#berita .inline {margin-top:16px;min-height:44px;padding:9px 16px;border-radius:24px;color:var(--inverse);background:var(--heading)}
+#berita .inline {margin-top:16px;min-height:44px;padding:8px 16px;border-radius:24px;color:var(--inverse);background:var(--heading)}
 #berita time {font-size:14px;color:var(--muted)}
 #berita h3 {margin:8px 0 12px}
 #bantuan a,.footer-grid a {display:flex;align-items:center;gap:12px;min-height:44px;width:fit-content;border-radius:8px}
-#bantuan .lost {padding:15px 21px;background:var(--gold);color:var(--green);border-radius:32px;margin:28px 0 10px}
+#bantuan .lost {padding:16px 24px;background:var(--gold);color:var(--green);border-radius:32px;margin:24px 0 8px}
 #bantuan .ask {font-size:14px}
-.contacts h3 {margin:6px 0 20px}
+.contacts h3 {margin:4px 0 16px}
 .contacts a {padding-block:12px}
 footer {background:#092f23;--brand:white;--line:#426055;--focus:var(--gold);color:white}
-.footer-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding:68px 0 48px;font-size:14px}
+.footer-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:48px;padding:48px 0 48px;font-size:14px}
 .footer-grid .brand {width:160px}
 .footer-grid h3 {color:white;font-size:18px;margin-bottom:16px;letter-spacing:-.02em}
-.footer-grid a + h3 {margin-top:28px}
+.footer-grid a + h3 {margin-top:24px}
 .footer-grid a {font-weight:550}
 .footer-grid a:not(.brand) svg {width:18px;color:var(--gold)}
 footer p {color:#d0e0d8;line-height:1.8}
-.credit {display:flex;justify-content:space-between;align-items:center;gap:25px;border-top:1px solid var(--line);padding:22px 0;font-size:13px}
+.credit {display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--line);padding:24px 0;font-size:13px}
 .credit p {text-wrap:balance}
 @media(hover:hover) {
   .card-link:hover .inline,#bantuan .lost:hover {background:var(--green);color:white;box-shadow:none}
@@ -160,30 +158,30 @@ footer p {color:#d0e0d8;line-height:1.8}
   .card-link:hover .fan img:nth-child(even) {translate:0 -8px}
 }
 @media(max-width:1000px) {
-  .split {column-gap:5%;grid-template-columns: .72fr 1.28fr}
+  .split {column-gap:48px;grid-template-columns: .72fr 1.28fr}
   .download {grid-template-columns:1fr 38%}
-  #info {column-gap:4%}
+  #info {column-gap:48px}
   .card-link {gap:8px}
   .card-link .inline {font-size:14px}
-  .subscriptions li {gap:14px}
-  .footer-grid {gap:3%}
+  .subscriptions li {gap:12px}
+  .footer-grid {gap:48px}
 }
 @media(max-width:860px) {
   .split,.download {grid-template-columns:1fr;gap:32px}
   .split h2 + p {max-width:52ch}
-  #info {grid-template-columns:1fr;row-gap:28px}
+  #info {grid-template-columns:1fr;row-gap:24px}
   .service-intro {flex-direction:column;align-items:start;gap:16px}
-  .card-link {gap:14px}
-  .fan {width:clamp(86px,23vw,156px);margin:8px 6px}
-  .card-link .inline {padding:11px 14px;gap:6px}
-  .download > div:first-child {padding:40px 0 0;width:min(100%,448px);margin:auto}
-  .download h2 {gap:10px;font-size:min(8.1vw,36px)}
+  .card-link {gap:12px}
+  .fan {width:clamp(86px,23vw,156px);margin:8px 4px}
+  .card-link .inline {padding:12px 12px;gap:4px}
+  .download > div:first-child {padding:32px 0 0;width:min(100%,448px);margin:auto}
+  .download h2 {gap:8px;font-size:min(8.1vw,36px)}
   .download h2 img {width:42px;height:42px}
   .app-phone {width:min(60vw,246px);margin-top:0}
-  .footer-grid {grid-template-columns:1fr 1fr;gap:36px}
+  .footer-grid {grid-template-columns:1fr 1fr;gap:32px}
 }
 @media(min-width:861px) and (max-width:1080px), (max-width:600px) {
-  .fare-info th,.fare-info td {padding:14px 4px;font-size:14px}
+  .fare-info th,.fare-info td {padding:12px 4px;font-size:14px}
   .fare-info small,.fare-info thead th,.fare-note {font-size:12px}
   .fare-info td {font-size:15px}
   .subscriptions li {align-items:start;flex-direction:column}
@@ -191,37 +189,37 @@ footer p {color:#d0e0d8;line-height:1.8}
   .subscriptions img {width:145px}
 }
 @media(max-width:600px) {
-  .panels summary {padding-block:21px;gap:10px}
+  .panels summary {padding-block:24px;gap:8px}
   .stores {gap:8px}
-  .stores a {font-size:14px;gap:8px;padding:0 10px}
+  .stores a {font-size:14px;gap:8px;padding:0 8px}
   .stores svg {width:23px}
   .footer-grid {grid-template-columns:1fr}
 }
 @media(max-width:355px) {
   .card-link {gap:8px}
-  .card-link .inline {font-size:13px;padding-inline:11px}
+  .card-link .inline {font-size:13px;padding-inline:12px}
   .fare-info td {font-size:14px;padding-left:8px}
 }
 @media(prefers-reduced-motion:reduce) {
   .fan img,.panel summary svg:last-child {transition:none}
 }
 
-.intro .eyebrow {margin-bottom:10px}
-.popular,.samples {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.popular {margin-top:18px}
-.popular button {font-size:13px;border-radius:24px;padding:10px 14px;background:var(--tint)}
+.showcase p + p {margin-top:16px}
+.popular,.samples {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.popular {margin-top:16px}
+.popular button {font-size:13px;border-radius:24px;padding:8px 12px;background:var(--tint)}
 .popular button:hover,.popular button[aria-pressed=true] {background:var(--heading);color:var(--inverse)}
-.bulletin,.showcase {padding-block:clamp(50px,6vw,96px)}
-.stories,.showcase {display:grid;gap:clamp(18px,2vw,32px)}
-.stories {grid-template-columns:repeat(3,1fr);margin-block:32px 10px}
-.story-photo,.portfolio {display:block;position:relative;overflow:hidden;border-radius:20px;background:var(--surface)}
-.story-photo {aspect-ratio:1.45;margin-bottom:20px}
+.bulletin,.showcase {padding-block:48px}
+.stories,.showcase {display:grid;gap:24px}
+.stories {grid-template-columns:repeat(3,1fr);margin-block:32px 8px}
+.story-photo,.portfolio {display:block;position:relative;overflow:hidden;border-radius:var(--radius);background:var(--surface)}
+.story-photo {aspect-ratio:1.45;margin-bottom:16px}
 .story-photo img,.portfolio img {width:100%;height:100%;object-fit:cover}
 .story-photo img {object-position:center 26%}
 .stories p,.showcase p {margin:0;line-height:1.65}
-#berita h3 {font-size:clamp(21px,1.8vw,27px)}
-.showcase {grid-template-columns: .9fr 1.1fr;align-items:center;gap:6%}
-.showcase h2 {font-size:clamp(36px,4vw,60px);margin:14px 0 22px;line-height:1.09}
+#berita h3 {font-size:24px}
+.showcase {grid-template-columns: .9fr 1.1fr;align-items:center;gap:48px}
+.showcase h2 {margin-bottom:16px}
 .showcase .cta {margin-top:24px}
 .portfolio {aspect-ratio:1.74}
 .portfolio img {position:absolute;inset:0}
@@ -241,13 +239,30 @@ footer p {color:#d0e0d8;line-height:1.8}
   .stories,.showcase {grid-template-columns:1fr;gap:32px}
   .samples strong {font-size:12px}
   .samples img {width:48px;height:44px}
-  .popular {gap:6px}
-  .popular button {font-size:12px;padding:9px 10px}
+  .popular {gap:4px}
+  .popular button {font-size:12px;padding:8px 8px}
 }
 
 .roles {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.roles li {display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
-.roles svg {color:var(--heading);flex:none;margin-top:2px}
+.roles li {display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.roles svg {color:var(--heading);flex:none;margin-top:4px}
 .roles strong {display:block;color:var(--heading);margin-bottom:4px}
 .roles span {font-size:14px;line-height:1.55;color:var(--muted)}
 @media(max-width:680px) {.roles {grid-template-columns:1fr}}
+
+#career {border-top:1px solid var(--line)}
+.popular button,.cta {min-height:44px}
+.fare-info td {font-variant-numeric:tabular-nums}
+.fare-info thead {background:var(--tint)}
+.fare-info tr > :first-child {padding-left:8px}
+.fare-info tr > :last-child {padding-right:8px}
+.panel[open] summary {color:var(--heading);background:var(--tint)}
+.panel summary {padding-inline:8px}
+.stories article {background:var(--surface);border-radius:var(--radius);padding:16px}
+.stories article h3 {line-height:1.3}
+#bantuan .lost {border-radius:12px}
+#bantuan a:not(.lost) {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px) {
+  .stories,.showcase,.split,#info {gap:24px}
+  .popular button {padding:8px}
+}

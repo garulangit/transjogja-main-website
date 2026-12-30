@@ -13,11 +13,10 @@ export function Career() {
   return <section id="career">
     <div className="wrap showcase">
       <div>
-        <span className="eyebrow">Career</span>
-        <h2>Berkarier bersama Trans Jogja.</h2>
+        <h2>Karier di Trans Jogja</h2>
         <p>PT Anindya Mitra Internasional (Perseroda) melalui Unit Transportasi mengelola layanan Trans Jogja untuk warga Yogyakarta. Kesempatan berkarier terbuka untuk posisi operasional di lapangan maupun administrasi di kantor.</p>
         <p>Informasi lowongan resmi diumumkan melalui kanal resmi PT AMI dan Trans Jogja. Proses rekrutmen tidak dipungut biaya — hati-hati terhadap pihak yang mengatasnamakan Trans Jogja dan meminta pembayaran.</p>
-        <a className="cta" href={links.office[2].href + '?subject=Informasi%20Career%20Trans%20Jogja'}>Tanya informasi career <Icon name="external" size={16} /></a>
+        <a className="cta" href={links.office[2].href + '?subject=Informasi%20Career%20Trans%20Jogja'}>Tanyakan lowongan <Icon name="mail" size={16} /></a>
       </div>
       <ul className="roles">
         {roles.map(([icon, title, desc]) => <li key={title}>

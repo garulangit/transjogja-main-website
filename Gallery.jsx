@@ -44,6 +44,10 @@ export function Gallery({ slides = fallbackGallery }) {
     onPointerEnter={event => setHover(event.pointerType === 'mouse')}
     onPointerLeave={() => setHover(false)}
     onFocus={event => { if (event.target.classList.contains('gallery-dot') && event.target.matches(':focus-visible')) setPaused(true) }}>
+    <div className="wrap gallery-heading">
+      <h2>Galeri</h2>
+      <span aria-hidden="true">{active + 1} / {count}</span>
+    </div>
     <div className="gallery-track" onPointerDown={event => {
       if (!event.isPrimary) return
       setPaused(true)

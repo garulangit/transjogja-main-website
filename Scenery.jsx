@@ -142,14 +142,13 @@ export function Scenery({ onArrival }) {
   return <section className="scene" id="beranda" ref={scene}>
     <div className="hero">
       <div className="intro">
-        <small className="eyebrow">Penghubung Setiap Cerita</small>
         <h1>Naik <span>Trans Jogja<svg viewBox="0 0 350 22" aria-hidden="true">
           <path fill="currentColor" d="M2 17C85-3 237-7 349 13Q350 16 342 16C243 9 130 9 6 22Z"/>
         </svg></span></h1>
-        <p><Icon name="clock" size={21} /> Setiap hari, {hours}</p>
+        <p><Icon name="clock" size={20} /> Setiap hari, {hours}</p>
         <div className="hero-actions">
-          <a className="cta" href="#tarif">Lihat tarif <Icon name="down" size={18} /></a>
-          <a className="cta secondary" href="#aplikasi"><Icon name="device" size={18} /> Cek rute di aplikasi</a>
+          <a className="cta" href="#jalur"><Icon name="search" /> Cari rute</a>
+          <a className="cta secondary" href="#tarif"><Icon name="ticket" /> Lihat tarif</a>
         </div>
       </div>
       <div className="arrival">
@@ -157,7 +156,7 @@ export function Scenery({ onArrival }) {
         <h2>{nearTugu.name}</h2>
         <a href="#jalur" onClick={() => onArrival(nearTugu.name)}>
           {tuguRoutes.map(route => <Badge key={route.id} route={route} />)}
-          <span>Lihat jalur</span><Icon name="down" size={18} />
+          <span>Lihat jalur</span><Icon name="down" size={16} />
         </a>
       </div>
       <div className="frame">

@@ -20,6 +20,9 @@
   --brand: var(--green);
   --focus: #17684a;
   --top: 76px;
+  --radius: 16px;
+  --title: 48px;
+  --lift: 0 4px 16px #052e1e12;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -44,7 +47,7 @@ summary, #detail, #kartu {scroll-margin-top:16px}
 body {margin:0;color:var(--ink);background:var(--paper);font:500 16px/1.55 "Plus Jakarta Sans",sans-serif}
 h1,h2,h3,h4,p {margin:0}
 h1,h2,h3,h4 {line-height:1.14;color:var(--heading);font-weight:800}
-h2 {font-size:clamp(36px,4.6vw,66px);letter-spacing:-.037em;margin-top:12px}
+h2 {font-size:var(--title);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
 h3 {font-size:clamp(20px,2vw,30px);letter-spacing:-.035em}
 p {color:var(--muted);text-wrap:pretty}
 a,button,summary {color:inherit;cursor:pointer;font-weight:700;touch-action:manipulation}
@@ -55,13 +58,13 @@ button,input {letter-spacing:inherit}
 [tabindex="-1"]:focus {outline:none}
 svg {flex-shrink:0;vertical-align:middle}
 .inline,.eyebrow,.map-btn,.icon-btn,.more,.stores a,.trial summary,.cta {
-  display:inline-flex;justify-content:center;align-items:center;gap:9px
+  display:inline-flex;justify-content:center;align-items:center;gap:8px
 }
 @media(prefers-reduced-motion:no-preference) {
   a,button,summary,.card-link .inline {transition:color .2s,background-color .2s,border-color .2s,box-shadow .2s}
 }
-.wrap,.navbar {width:min(1180px,88%);margin:auto}
-section.wrap,.split {padding-block:clamp(64px,7vw,108px)}
+.wrap,.navbar {width:min(1184px,100% - 96px);margin:auto}
+section.wrap,.split {padding-block:48px}
 .eyebrow {font-size:12px;letter-spacing:.095em;font-weight:800;text-transform:uppercase;color:var(--muted)}
 .eyebrow svg {color:var(--heading)}
 .icon-btn {height:44px;width:44px;border-radius:50%;border:1px solid var(--line);flex:none}
@@ -70,26 +73,26 @@ header {
   backdrop-filter:blur(18px);height:var(--top)
 }
 .navbar,nav,.actions,.finder,.detail-heading,.stores,.switches {display:flex;align-items:center}
-.navbar {height:100%;justify-content:space-between;gap:20px;font-size:14px}
+.navbar {height:100%;justify-content:space-between;gap:16px;font-size:14px}
 .brand {display:flex;color:var(--brand);width:clamp(142px,13vw,180px)}
 .brand svg {width:100%;height:auto}
-nav {gap:clamp(12px,4vw - 34px,26px)}
+nav {gap:4px}
 nav > a,.nav-group button {
-  display:flex;align-items:center;gap:5px;
-  padding:11px clamp(12px,2vw - 13px,14px);border-radius:24px;white-space:nowrap
+  display:flex;align-items:center;gap:4px;
+  padding:12px;border-radius:12px;white-space:nowrap
 }
 .nav-group {position:relative}
 .nav-group button[aria-expanded=true] svg {rotate:180deg}
 .submenu {display:grid;grid-template-rows:1fr;opacity:1}
 .submenu[inert] {grid-template-rows:0fr;opacity:0;pointer-events:none}
 .submenu > div {min-height:0;overflow:hidden}
-.submenu a {display:block;margin:5px 6px;padding:10px 14px;border-radius:12px}
+.submenu a {display:block;margin:4px 4px;padding:8px 12px;border-radius:12px}
 @media(prefers-reduced-motion:no-preference) {
   nav a,.nav-group button {transition:background-color .28s ease,color .22s ease}
   .submenu {transition:grid-template-rows .36s ease,opacity .28s}
   .nav-group button svg {transition:rotate .3s}
 }
-nav [aria-current] {background:var(--heading);color:var(--inverse)}
+nav [aria-current] {background:var(--tint);color:var(--heading);box-shadow:inset 0 -3px var(--heading)}
 nav :is(:focus-visible,[aria-expanded=true]):not([aria-current]) {
   background:var(--gold);color:#102f25
 }
@@ -97,27 +100,27 @@ nav :is(:focus-visible,[aria-expanded=true]):not([aria-current]) {
   nav :is(a,button):hover:not([aria-current]) {background:var(--gold);color:#102f25}
 }
 .actions {gap:12px;order:1}
-.map-btn {font-weight:700;padding:12px 21px;border-radius:30px;color:var(--inverse);background:var(--heading)}
+.map-btn {font-weight:700;padding:12px 24px;border-radius:12px;color:var(--inverse);background:var(--heading)}
 .menu-btn,nav .mobile-map {display:none}
 
 /* Pencarian dan pilihan jalur */
-.finder {justify-content:space-between;gap:28px;align-items:end}
+.finder {justify-content:space-between;gap:24px;align-items:center}
 .search {
   display:flex;align-items:center;width:min(46%,500px);padding:0 24px;gap:12px;
-  border-radius:60px;background:var(--surface);border:1px solid var(--line);
-  box-shadow:0 4px 20px #052e1e08;color:var(--muted)
+  border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--lift);color:var(--muted)
 }
-.search input {background:none;border:none;outline:none;min-width:0;width:100%;color:var(--ink);padding:18px 0;font:inherit}
+.search input {background:none;border:none;outline:none;min-width:0;width:100%;color:var(--ink);padding:16px 0;font:inherit}
 .search input::placeholder {color:var(--muted);opacity:1}
 .search:focus-within {outline:2px solid var(--focus)}
-.result {margin:28px 0 16px;font-size:14px}
-.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.result {margin:24px 0 16px;font-size:14px}
+.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .route-card {
-  text-align:left;display:flex;align-items:center;gap:15px;padding:22px 18px;
-  border:1px solid var(--line);background:var(--surface);border-radius:18px;
+  text-align:left;display:flex;align-items:center;gap:16px;padding:24px 16px;
+  border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);
   transition:background-color .2s,border-color .2s,transform .2s
 }
-.route-card span {flex:1;min-width:0;line-height:1.45;font-size:15px;letter-spacing:-.02em}
+.route-card span {flex:1;min-width:0;line-height:1.45;font-size:16px;letter-spacing:-.02em}
 .route-card strong {font-weight:750}
 .route-card svg {color:var(--muted)}
 .route-card[aria-pressed=true] {border-color:var(--route);background:color-mix(in srgb,var(--route) 12%,var(--surface))}
@@ -127,24 +130,24 @@ nav :is(:focus-visible,[aria-expanded=true]):not([aria-current]) {
 }
 em {display:block;font-style:normal;font-weight:500;color:var(--muted);line-height:1.6}
 em {font-size:13px;margin-top:4px;letter-spacing:0}
-.more {display:flex;margin:26px auto 0;font-size:14px;border:1px solid var(--line);padding:12px 22px;border-radius:32px}
+.more {display:flex;margin:24px auto 0;font-size:14px;border:1px solid var(--line);padding:12px 24px;border-radius:32px}
 .more[aria-expanded=true] svg,.trial[open] summary svg {rotate:180deg}
 
 /* Detail di bawah daftar, dengan nomor jalur tetap terlihat saat berpindah. */
-#detail {margin-top:36px;background:var(--surface);border-radius:26px;border:1px solid var(--line);animation:open .35s ease-out}
+#detail {margin-top:32px;background:var(--surface);border-radius:26px;border:1px solid var(--line);animation:open .35s ease-out}
 @keyframes open {from{opacity:.55}}
 .detail-heading {
   gap:16px;position:sticky;top:var(--top);background:var(--surface);z-index:2;
-  border-radius:26px 26px 0 0;padding:22px 4%;border-bottom:1px solid var(--line)
+  border-radius:26px 26px 0 0;padding:24px 24px;border-bottom:1px solid var(--line)
 }
-.detail-heading p {margin-top:5px;font-size:14px}
+.detail-heading p {margin-top:4px;font-size:14px}
 .detail-heading button {margin-left:auto}
-.detail-grid {display:grid;grid-template-columns: minmax(200px,1fr) 2fr;align-items:start;gap:7%;padding:32px 4%}
+.detail-grid {display:grid;grid-template-columns: minmax(200px,1fr) 2fr;align-items:start;gap:48px;padding:32px 24px}
 aside {position:sticky;top:calc(var(--top) + 145px);font-size:14px}
 aside h4 {font-size:22px;margin-bottom:16px}
-aside p {margin:14px 0}
+aside p {margin:12px 0}
 .timeline {margin:0;padding:0;list-style:none}
-.timeline li {position:relative;display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:82px;padding:16px 12px 16px 46px;scroll-margin-top:90px}
+.timeline li {position:relative;display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:82px;padding:16px 12px 16px 48px;scroll-margin-top:90px}
 .timeline li:before,.timeline li:after {content:'';position:absolute;background:var(--route);left:16px;top:0;bottom:0;width:4px}
 .timeline li:first-child:before {top:50%}
 .timeline li:last-child:before {bottom:50%}
@@ -159,15 +162,15 @@ aside p {margin:14px 0}
 #detail>.inline {display:flex;margin:0 auto 32px;font-size:14px}
 
 .trial {border-top:1px solid var(--line);margin-top:32px}
-.trial summary {display:flex;justify-content:start;list-style:none;padding-block:18px;gap:16px}
+.trial summary {display:flex;justify-content:start;list-style:none;padding-block:16px;gap:16px}
 .trial summary::-webkit-details-marker {display:none}
 .trial summary svg {margin-left:auto}
-.trial b {border-radius:10px;color:white;background:#067d9c;padding:5px 12px}
+.trial b {border-radius:10px;color:white;background:#067d9c;padding:4px 12px}
 .trial p {margin:12px 0}
-.switches {gap:8px;flex-wrap:wrap;margin:22px 0}
-.switches button {font-size:14px;border-radius:40px;padding:10px 16px;border:1px solid var(--line)}
+.switches {gap:8px;flex-wrap:wrap;margin:24px 0}
+.switches button {font-size:14px;border-radius:12px;padding:8px 16px;border:1px solid var(--line)}
 .switches [aria-pressed=true] {background:var(--heading);color:var(--inverse)}
-.trial ol {columns:3;line-height:2.4;font-size:14px;margin-bottom:22px;padding-left:32px}
+.trial ol {columns:3;line-height:2.4;font-size:14px;margin-bottom:24px;padding-left:32px}
 
 /* Perubahan warna menjaga posisi teks dan area klik tetap sama. */
 summary {border-radius:14px;padding-inline:12px}
@@ -193,14 +196,13 @@ summary {border-radius:14px;padding-inline:12px}
   .route-card:hover,.options button:hover {transform:translateY(-3px)}
 }
 
-@media(max-width:1100px){
+@media(max-width:1120px){
   .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .wrap,.navbar {width:92%}
+  .wrap,.navbar {width:calc(100% - 48px)}
 }
 @media(width > 1120px) {
-  .navbar {width:min(94%,1480px)}
   .submenu {
-    position:absolute;top:calc(100% + 10px);right:0;min-width:238px;
+    position:absolute;top:calc(100% + 8px);right:0;min-width:238px;
     background:var(--surface);border-radius:16px;
     box-shadow:0 0 0 1px var(--line),0 10px 32px #082d2326
   }
@@ -212,7 +214,8 @@ summary {border-radius:14px;padding-inline:12px}
   .submenu > div {max-height:calc(100dvh - var(--top) - 16px);overflow-y:auto}
 }
 @media(1120px < width <= 1200px){
-  .navbar {width:96%;gap:12px}
+  .wrap,.navbar {width:calc(100% - 48px)}
+  .navbar {gap:12px}
   .map-btn {padding-inline:12px}
 }
 @media(max-width:1120px){
@@ -222,7 +225,7 @@ summary {border-radius:14px;padding-inline:12px}
   nav {
     display:grid;gap:0;position:absolute;top:100%;left:0;width:100%;
     max-height:calc(100dvh - var(--top));overflow:auto;
-    padding:10px 5% 18px;background:var(--paper);box-shadow:0 16px 25px #07221718;
+    padding:8px 24px 16px;background:var(--paper);box-shadow:0 16px 25px #07221718;
     visibility:hidden;opacity:0;translate:0 -12px;pointer-events:none;interactivity:inert
   }
   nav.open {visibility:visible;opacity:1;translate:0 0;pointer-events:auto;interactivity:auto}
@@ -230,10 +233,10 @@ summary {border-radius:14px;padding-inline:12px}
     nav {transition:visibility .32s, opacity .32s, translate .38s ease-out}
     nav.open {transition:opacity .32s, translate .38s ease-out}
   }
-  nav > a,.nav-group button {padding:14px;width:100%}
+  nav > a,.nav-group button {padding:12px;width:100%}
   .nav-group button {justify-content:space-between}
   .submenu {margin-left:12px;background:var(--tint);border-radius:16px}
-  nav .mobile-map {gap:10px}
+  nav .mobile-map {gap:8px}
 }
 @media(max-width:940px){
   .detail-grid {grid-template-columns:1fr;gap:32px}
@@ -241,21 +244,31 @@ summary {border-radius:14px;padding-inline:12px}
   .trial ol {columns:2}
 }
 @media(max-width:720px){
-  .wrap,.navbar {width:90%}
+  .wrap,.navbar {width:calc(100% - 32px)}
   .actions {gap:8px}
-  .finder {align-items:stretch;flex-direction:column;gap:22px}
+  .finder {align-items:stretch;flex-direction:column;gap:24px}
   .search {width:100%;padding:0 16px}
-  .search input {font-size:16px;padding:14px 0}
-  .cards {grid-template-columns:1fr;gap:10px}
+  .search input {font-size:16px;padding:12px 0}
+  .cards {grid-template-columns:1fr;gap:8px}
   .route-card {padding:16px;gap:12px}
-  .result {margin:20px 0 12px}
-  .detail-heading {gap:10px;padding:16px 4%}
+  .result {margin:16px 0 12px}
+  .detail-heading {gap:8px;padding:16px 24px}
   .detail-heading h3 {font-size:17px}
   .detail-heading p {font-size:12px}
-  .timeline li {flex-direction:column;align-items:start;justify-content:center;gap:6px;padding-left:38px;font-size:15px}
+  .timeline li {flex-direction:column;align-items:start;justify-content:center;gap:4px;padding-left:32px;font-size:15px}
   .options {max-width:100%;justify-content:start;margin-left:-4px}
   .trial ol {columns:1}
 }
 @media(prefers-reduced-motion:reduce){
   #detail,.route-card,.options button {animation:none;transition:none;transform:none}
 }
+
+@media(max-width:1120px) {:root {--title:40px}}
+@media(max-width:800px) {:root {--title:32px}}
+header {border-bottom:1px solid var(--line)}
+.search {border-color:var(--muted)}
+@media(hover:hover) {
+  .route-card:hover,.icon-btn:hover {box-shadow:var(--lift);border-color:var(--heading)}
+  .panel summary:hover {background:var(--tint)}
+}
+:where(button,a,summary):active {filter:brightness(.9)}

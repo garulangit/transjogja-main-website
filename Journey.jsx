@@ -7,7 +7,7 @@ function StopLink({ stop }) {
   if (!href) return <span>{stop.name}</span>
   return <a className="stop-link" href={href} target="_blank" rel="noreferrer"
     aria-label={'Buka ' + stop.name + ' di Google Maps'}>
-    {stop.name} <Icon name="external" size={14} />
+    {stop.name} <Icon name="external" size={16} />
   </a>
 }
 
@@ -63,7 +63,7 @@ function RouteDetail({ selection, select, onClose }) {
         })}
       </ol>
     </div>
-    <button className="inline" onClick={onClose}><Icon name="up" size={17} /> Kembali ke daftar</button>
+    <button className="inline" onClick={onClose}><Icon name="up" size={16} /> Kembali ke daftar</button>
   </article>
 }
 
@@ -74,7 +74,7 @@ function RouteCard({ route, onClick, active, match }) {
       <strong>{route.origin} – {route.destination}</strong>
       <em>{match ? 'Via ' + match.name : 'Setiap ±' + route.minutes + ' menit'}</em>
     </span>
-    <Icon name="down" size={18} />
+    <Icon name="down" size={16} />
   </button>
 }
 
@@ -106,12 +106,9 @@ export function Journey({ selection, select, query, setQuery, children }) {
 
   return <section id="jalur" className="wrap">
     <div className="finder">
-      <div>
-        <small className="eyebrow"><Icon name="bus" size={18} /> Jalur & halte</small>
-        <h2>Mau ke mana?</h2>
-      </div>
+      <h2>Rute dan halte</h2>
       <label className="search">
-        <Icon name="search" size={22} />
+        <Icon name="search" size={20} />
         <input id="cari" ref={input} type="search" aria-label="Cari jalur atau halte"
           placeholder="Cari nomor jalur atau nama halte" value={query}
           onChange={event => search(event.target.value)} />
@@ -134,7 +131,7 @@ export function Journey({ selection, select, query, setQuery, children }) {
       setExpanded(!expanded)
       if (expanded) document.getElementById('jalur').scrollIntoView()
     }}>
-      {expanded ? 'Tampilkan lebih sedikit' : 'Lihat semua ' + routes.length + ' jalur'} <Icon name="expand" size={17} />
+      {expanded ? 'Tampilkan lebih sedikit' : 'Lihat semua ' + routes.length + ' jalur'} <Icon name="expand" size={16} />
     </button>}
     {selection && <RouteDetail selection={selection} select={select} onClose={closeDetail} />}
     {children}

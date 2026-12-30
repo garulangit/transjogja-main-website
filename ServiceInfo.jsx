@@ -21,7 +21,7 @@ export function Trial() {
         {path.map(([name, outward, back]) => {
           const [lat, lon] = inbound ? back : outward
           return <li key={name}>
-            <a href={mapUrl({ lat, lon })} target="_blank" rel="noreferrer">{name} <Icon name="external" size={13} /></a>
+            <a href={mapUrl({ lat, lon })} target="_blank" rel="noreferrer">{name} <Icon name="external" size={16} /></a>
           </li>
         })}
       </ol>
@@ -33,7 +33,7 @@ export function Trial() {
 export function Panel({ title, icon, id, children }) {
   return <details id={id} className="panel">
     <summary>
-      {icon && <Icon name={icon} size={23} />}
+      {icon && <Icon name={icon} size={24} />}
       {title}
       <Icon name="expand" />
     </summary>
@@ -59,7 +59,7 @@ export function Services() {
         </div>
         <a className="card-link" href="#kartu" onClick={() => { document.getElementById('kartu').open = true }}>
           <span className="fan">{cards.map(card => <CardImage card={card} key={card.id} decorative />)}</span>
-          <span className="inline">Lihat kartu langganan <Icon name="down" size={18} /></span>
+          <span className="inline">Lihat kartu langganan <Icon name="down" size={16} /></span>
         </a>
       </div>
       <div id="tarif" className="fare-info">
@@ -186,7 +186,7 @@ export function News() {
             {image && <a className="story-photo" href={'/media/' + image + '.webp'} target="_blank" rel="noreferrer">
               <img src={'/media/' + image + '.webp'} alt={alt} loading="lazy" />
             </a>}
-            {date ? <time dateTime={date}>{new Date(date).toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'Asia/Jakarta' })}</time> : <span className="eyebrow">Inovasi pembayaran</span>}
+            {date ? <time dateTime={date}>{new Date(date).toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'Asia/Jakarta' })}</time> : null}
             <h3>{title}</h3>
             <p>{body}</p>
           </article>
@@ -202,7 +202,7 @@ export function Help() {
     <div className="wrap split">
       <div>
         <h2>Bantuan</h2>
-        <Contact className="lost" link={links.lost}>{links.lost.label}<Icon name="external" size={18} /></Contact>
+        <Contact className="lost" link={links.lost}>{links.lost.label}<Icon name="external" size={16} /></Contact>
         <Contact className="ask" link={links.whatsapp}>Tanyakan barang tertinggal via WhatsApp</Contact>
       </div>
       <div className="contacts">
