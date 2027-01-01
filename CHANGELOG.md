@@ -1,5 +1,11 @@
 # Riwayat perubahan
 
+## Belum dirilis
+
+- Penyesuaian lintasan 1B, 4 dan 12, penghentian 11, pencarian nomor lama 4A/4B dan nomor lambung sesuai ralat operator 2027.
+- Indeks dan diagram halte dengan tautan Maps serta transit di PDF jaringan. Peta wilayah 2026 tetap tersedia sebagai arsip.
+- Halaman artikel dengan tautan langsung, berita terkait, pengumuman perubahan dan dukungan snapshot FIMO.
+
 ## 1.0.0 — 19 Desember 2026
 
 - Rilis pertama: animasi bus, layanan/tarif, rute/halte, galeri carousel, berita, komersial, career, profil/sejarah (termasuk 2025–2026).

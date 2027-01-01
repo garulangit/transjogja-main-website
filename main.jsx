@@ -4,13 +4,15 @@ import { Gallery } from './Gallery'
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Scenery } from './Scenery'
+import { routes } from './routes'
 import { Journey } from './Journey'
 import { Brand, Icon } from './Icons'
-import { Services, Application, News, Help, Footer, Trial, Panel } from './ServiceInfo'
+import { Services, Application, Help, Footer, Trial, Panel } from './ServiceInfo'
 import './style.css'
 import './scene.css'
 import './service.css'
 import './dropdown.css'
+import { News, Article } from './News'
 import { startTracking } from './cms'
 startTracking()
 
@@ -53,8 +55,8 @@ const profile = [
 ]
 const aboutLinks = [...profile, ['bantuan', 'Bantuan'], ['aplikasi', 'Aplikasi Trans Jogja']]
 
-function Header() {
-  const [active, setActive] = useState('beranda')
+function Header({ article = false }) {
+  const [active, setActive] = useState(article ? 'berita' : 'beranda')
   const [open, setOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
   const aboutActive = active === 'tentang' || aboutLinks.some(([id]) => id === active)
@@ -62,6 +64,7 @@ function Header() {
   const aboutTrigger = useRef(null)
 
   useEffect(() => {
+    if (article) return
     const sections = Array.from(document.querySelectorAll('main > section[id]'))
     const header = document.querySelector('header')
     function update() {
@@ -88,7 +91,7 @@ function Header() {
       window.removeEventListener('resize', update)
       window.removeEventListener('hashchange', update)
     }
-  }, [])
+  }, [article])
 
   function closeMenus() {
     setAboutOpen(false)
@@ -96,7 +99,7 @@ function Header() {
   }
 
   function link([id, label]) {
-    return <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}
+    return <a key={id} href={'/#' + id} aria-current={active === id ? 'location' : undefined}
       onClick={() => {
         const target = document.getElementById(id)
         if (target instanceof HTMLDetailsElement) target.open = true
@@ -159,8 +162,11 @@ function Header() {
 }
 
 function App() {
-  const [query, setQuery] = useState('')
-  const [selection, select] = useState(null)
+  const [query, setQuery] = useState(() => new URLSearchParams(location.search).get('jalur') || '')
+  const [selection, select] = useState(() => {
+    const route = routes.find(item => item.id === query)
+    return route && location.hash === '#detail' ? { route } : null
+  })
 
   useEffect(() => {
     function dismissPanels(event) {
@@ -220,6 +226,7 @@ function App() {
                   <p><strong>2024</strong> · Trans Jogja meluncurkan jalur 1C.</p>
                   <p><strong>2025</strong> · Jalur 1C dihapus, kembali mengoperasikan 1A, 2A, dan 12.</p>
                   <p><strong>2026</strong> · Uji coba bus listrik 2 unit trayek Jombor–Malioboro.</p>
+                  <p><strong>2027</strong> · Jalur 4 menggantikan 4A dan 4B. Lintasan 1B dan 12 berubah, dan jalur 11 tidak lagi beroperasi.</p>
                 </>}
                 {id === 'visi' && <>
                   <img className="about-photo" loading="lazy" src="/media/peta.webp" alt="Penumpang membaca peta jaringan Trans Jogja" />
@@ -239,4 +246,7 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+const article = location.pathname.match(/^\/berita\/([^/]+)\/?$/)
+createRoot(document.getElementById('root')).render(article
+  ? <><Header article /><Article slug={article[1]} /><Footer /></>
+  : <App />)

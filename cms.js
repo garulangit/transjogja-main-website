@@ -4,25 +4,29 @@ import { useEffect, useState } from 'react'
 const API = import.meta.env.VITE_CMS_API_URL || 'https://staging-fimo.garulangit.my.id/api/public/cms'
 let snapshotPromise = null
 export function loadSnapshot() {
-  snapshotPromise ??= fetch(API + '/snapshot')
+  snapshotPromise ??= fetch(API + '/snapshot', { signal: AbortSignal.timeout?.(8000) })
     .then(r => (r.ok ? r.json() : null)).then(snap => (snap && Array.isArray(snap.data) && snap.data.every(x => x && typeof x.kind === 'string' && x.body && typeof x.body === 'object') ? snap : null))
     .catch(() => null)
   return snapshotPromise
 }
-// Ambil item snapshot per kind; fallback ke data bawaan bila belum terbit/gagal.
-export function useCmsItems(kind, fallback, map) {
-  const [items, setItems] = useState(fallback)
+// undefined selama menunggu, [] bila tidak ada konten dari FIMO.
+export function useCmsRows(kind) {
+  const [rows, setRows] = useState()
   useEffect(() => {
     let alive = true
     loadSnapshot().then(snap => {
-      if (!alive || !snap?.data) return
-      const rows = snap.data.filter(x => x.kind === kind)
-        .sort((a, b) => a.position - b.position).map(map)
-      if (rows.length) setItems(rows)
+      if (!alive) return
+      setRows((snap?.data ?? []).filter(x => x.kind === kind)
+        .sort((a, b) => a.position - b.position))
     })
     return () => { alive = false }
-  }, [])
-  return items
+  }, [kind])
+  return rows
+}
+
+export function useCmsItems(kind, fallback, map) {
+  const rows = useCmsRows(kind)
+  return rows?.length ? rows.map(map) : fallback
 }
 export function track(event, feature) {
   try {
@@ -37,7 +41,7 @@ const featureOf = hash => ({
   '#aplikasi': 'app', '#bantuan': 'help', '#komersial': 'commercial',
 }[hash] || 'home')
 export function startTracking() {
-  track('visit', featureOf(location.hash))
+  track('visit', location.pathname.startsWith('/berita/') ? 'news' : featureOf(location.hash))
   addEventListener('hashchange', () => track('feature_click', featureOf(location.hash)))
   document.addEventListener('click', e => {
     const a = e.target.closest?.('a[href]')

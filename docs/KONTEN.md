@@ -2,25 +2,26 @@
 
 # Memperbarui konten
 
-Konten disimpan di repositori. Situs belum memiliki CMS atau halaman admin. Jika menggunakan editor GitHub, buka berkas yang dituju, pilih ikon pensil, simpan perubahan di branch kerja, lalu periksa pratinjau sebelum menggabungkannya. Situs produksi perlu dibangun ulang setelah perubahan.
+Berita dan tarif terbit berasal dari [CMS FIMO](CMS-FIMO.md). Situs memakai data bawaan bila API tidak tersedia atau jenis konten belum diterbitkan. Perubahan berkas lokal memerlukan build baru.
 
 ## Berita dan pemberitahuan
 
-Di [service.js](../service.js), cari `export const news`. Tambahkan entri di awal daftar. Untuk foto, letakkan gambar WebP di `public/media/` dan isi `image` dengan nama berkas tanpa ekstensi serta `alt` dengan deskripsi. Contoh berikut hanya untuk pengujian lokal.
+Kartu pada `/#berita` membuka `/berita/<slug>`. Di FIMO, isi `title` dan `body` dengan teks biasa. Pisahkan paragraf dengan baris kosong. Pertahankan `slug` yang unik saat menyunting judul. Untuk konten lama, situs memakai ID atau judul. Contoh struktur berita untuk pengujian di FIMO atau daftar `news` pada [service.js](../service.js).
 
 ```js
-export const news = [
-  {
-    date: '2026-11-01',
-    title: 'Contoh pemberitahuan',
-    body: 'Tuliskan perubahan layanan, waktu berlaku, dan pilihan perjalanan di sini.'
-  }
-]
+{
+  slug: 'contoh-layanan',
+  title: 'Contoh informasi penumpang',
+  date: '2027-01-01',
+  category: 'Info layanan',
+  summary: 'Ringkasan untuk kartu utama.',
+  body: 'Paragraf pertama.\n\nParagraf berikutnya.',
+  image: 'bus',
+  alt: 'Bus Trans Jogja'
+}
 ```
 
-Letakkan berita terbaru paling atas. Gunakan tanggal `YYYY-MM-DD` dan teks biasa. Situs menampilkan tanggal dalam bahasa Indonesia. Tanggal tidak menjadwalkan publikasi. Semua entri tampil setelah versi baru diterbitkan.
-
-Buka `/#berita` untuk memeriksa hasilnya. Daftar kosong menampilkan pesan bahwa belum ada berita dan tautan Instagram.
+Nama gambar menunjuk ke `public/media/<image>.webp`. Tanggal tidak menjadwalkan publikasi. Posisi pertama menjadi berita utama. Pengumuman `perubahan-rute-2027` tetap dapat dibuka dari Rute ketika FIMO menampilkan daftar lain.
 
 ## Informasi penumpang
 
@@ -39,9 +40,15 @@ Teks petunjuk lengkap dan catatan tarif berada di [ServiceInfo.jsx](../ServiceIn
 
 ## Jalur dan halte
 
-[Peta jaringan](../public/peta-jaringan.pdf) karya [Transport for Yogyakarta](https://s.id/TransitMapYK), edisi 1 November 2026, berlisensi CC BY-SA. Tim menyalin nama, koordinat, dan urutan perjalanan dari peta. ID internal mengikuti indeks tautan peta. Urutan halte masih perlu dikonfirmasi dengan operator.
+Jaringan awal berasal dari [Transport for Yogyakarta](https://s.id/TransitMapYK) edisi 1 November 2026 (CC BY-SA). Halaman pertama [peta jaringan](../public/peta-jaringan.pdf) memuat indeks. Halaman 2–19 memuat diagram perjalanan berdasarkan data situs dan halaman terakhir memuat peta arsip.
 
-1. Periksa nama dan koordinat di [network.js](../network.js). Pertahankan ID yang masih dipakai.
-2. Periksa arah dan urutan ID di [sequences.js](../sequences.js). Sebuah halte bisa dilalui beberapa kali.
-3. Perbarui nomor, asal, tujuan, selang waktu, dan warna di [routes.js](../routes.js). Arsip L2 menggunakan [trial.js](../trial.js) dan [PDF terpisah](../public/uji-coba-l2.pdf).
-4. Jalankan `npm test`. Jika jumlah jalur berubah, cocokkan dengan sumber sebelum memperbarui angka di [routes.test.js](../routes.test.js). Uji pencarian dan perpindahan jalur di `/#jalur`.
+### Koreksi operasional 2027
+
+Acuan lintasan adalah PDF *Perubahan Trayek TJ 2027*, peta 1B dan gambar ralat 4 serta 12 dari pengelola. Jalur 11 nonaktif sesuai konfirmasi pengelola. Jalur 4 menggantikan 4A dan 4B, kembali ke Giwangan melalui SMP Kanisius Gayam dan Bausasran. Jalur 12 berputar di Kridosono. Jalur 1B melewati kawasan Among Rogo. Sumber belum memuat tanggal mulai yang spesifik atau selang baru untuk ketiga jalur.
+
+Ralat AMI dan JTT memuat 107 nomor lambung bertugas pada 17 jalur. Hanya nomor lambung operasional yang ditampilkan. Jangan memuat data kendaraan internal. L1 tetap tercantum dari jaringan sebelumnya dengan arahan untuk memeriksa ketersediaan. Kedua ralat belum mencantumkan armada L1. Arsip L2 terpisah di [trial.js](../trial.js).
+
+1. Pertahankan ID fisik di [network.js](../network.js). ID lama tetap tersimpan walaupun tidak lagi ditampilkan. DPRD DIY dua arah, Pakualaman ke Ngabean, Panti Rapih dan Korem ke Kridosono memakai ID terpisah tanpa Maps atau transit sampai operator memastikan koordinat dan pasangan ID. Ombudsman Gejayan dan Makam Santren sudah memiliki ID lama tanpa koordinat.
+2. Periksa putaran dan sisi jalan di [sequences.js](../sequences.js). Titik dapat dilalui beberapa kali. Sebelum rilis, konfirmasi pasangan ID, khususnya titik dengan perubahan nama, bersama operator. Jangan menggabungkan dua titik karena namanya sama.
+3. Periksa alokasi armada, asal, tujuan, estimasi dan nama per arah di [routes.js](../routes.js). Daftar `corridors` hanya membantu pencarian ruas jalan. Tombol pindah jalur berasal dari ID halte yang sama.
+4. Sinkronkan PDF dengan urutan jalur, lambung, tautan peta dan transit. Jalankan [pengujian sebelum rilis](PENGUJIAN.md).

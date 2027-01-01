@@ -4,7 +4,7 @@ import { mapUrl } from './routes'
 import { Brand, Icon } from './Icons'
 import { BrandIcon } from './BrandIcon'
 import { useCmsItems } from './cms'
-import { baggageSize, cards, childTicket, fares as fallbackFares, links, news as fallbackNews, officeAddress, passDurations,
+import { baggageSize, cards, childTicket, fares as fallbackFares, links, officeAddress, passDurations,
   rupiah, salesStops, transitMinutes } from './service'
 
 export function Trial() {
@@ -175,28 +175,6 @@ export function Application() {
   </section>
 }
 
-export function News() {
-  const news = useCmsItems('news', fallbackNews, x => ({ ...x.body, date: x.body.date || undefined }))
-  return <section id="berita">
-    <div className="wrap bulletin">
-      <h2>Berita</h2>
-      <div className="stories">
-        {news.length ? news.map(({ date, title, body, image, alt }) =>
-          <article key={title}>
-            {image && <a className="story-photo" href={'/media/' + image + '.webp'} target="_blank" rel="noreferrer">
-              <img src={'/media/' + image + '.webp'} alt={alt} loading="lazy" />
-            </a>}
-            {date ? <time dateTime={date}>{new Date(date).toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'Asia/Jakarta' })}</time> : null}
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </article>
-        ) : <p>Belum ada berita atau pemberitahuan baru.</p>}
-      </div>
-      <Contact className="inline" link={links.instagram}>Ikuti Trans Jogja di Instagram <Icon name="external" size={16} /></Contact>
-    </div>
-  </section>
-}
-
 export function Help() {
   return <section id="bantuan">
     <div className="wrap split">
@@ -238,8 +216,8 @@ export function Footer() {
         </div>
       </div>
       <div className="credit">
-        <p>PT Anindya Mitra Internasional · Unit Transportasi · © 2026</p>
-        <a className="icon-btn" href="#beranda" aria-label="Kembali ke atas"><Icon name="up" /></a>
+        <p>PT Anindya Mitra Internasional · Unit Transportasi · © {new Date().getFullYear()}</p>
+        <a className="icon-btn" href="#root" aria-label="Kembali ke atas"><Icon name="up" /></a>
       </div>
     </div>
   </footer>

@@ -12,6 +12,7 @@ const paths = {
 
   sun: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z',
   moon: 'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+  link: 'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
   arrow: 'M4 12h16m-7-7 7 7-7 7',
   down: 'M12 4v16m-7-7 7 7 7-7',
   up: 'M12 20V4m-7 7 7-7 7 7',
@@ -39,7 +40,7 @@ export function Icon({ name, size = 20 }) {
 }
 
 export function Brand() {
-  return <a className="brand" href="#beranda" aria-label="Trans Jogja, beranda">
+  return <a className="brand" href="/#beranda" aria-label="Trans Jogja, beranda">
     <svg viewBox="4168 13964 12650 2655" aria-hidden="true"><use href="/logo.svg#brand" /></svg>
   </a>
 }

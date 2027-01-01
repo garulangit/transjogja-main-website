@@ -125,13 +125,7 @@
   }
 }
 #berita,#tentang {background:var(--tint)}
-#berita .split,.notice {padding-block:48px}
-.notice {align-items:center}
-.notice h2 + p {margin:0}
 #tentang details {scroll-margin-top:12px}
-#berita .inline {margin-top:16px;min-height:44px;padding:8px 16px;border-radius:24px;color:var(--inverse);background:var(--heading)}
-#berita time {font-size:14px;color:var(--muted)}
-#berita h3 {margin:8px 0 12px}
 #bantuan a,.footer-grid a {display:flex;align-items:center;gap:12px;min-height:44px;width:fit-content;border-radius:8px}
 #bantuan .lost {padding:16px 24px;background:var(--gold);color:var(--green);border-radius:32px;margin:24px 0 8px}
 #bantuan .ask {font-size:14px}
@@ -150,7 +144,7 @@ footer p {color:#d0e0d8;line-height:1.8}
 @media(hover:hover) {
   .card-link:hover .inline,#bantuan .lost:hover {background:var(--green);color:white;box-shadow:none}
   .stores a:hover {background:white;color:#101513;border-color:white}
-  #berita .inline:hover,.credit .icon-btn:hover {background:var(--gold);color:#102f25;border-color:var(--gold);box-shadow:none}
+  .credit .icon-btn:hover {background:var(--gold);color:#102f25;border-color:var(--gold);box-shadow:none}
   #bantuan .ask:hover,.contacts a:hover {background:var(--highlight);box-shadow:0 0 0 5px var(--highlight)}
   .footer-grid a:not(.brand):hover {background:#235642;box-shadow:0 0 0 5px #235642}
 }
@@ -209,20 +203,13 @@ footer p {color:#d0e0d8;line-height:1.8}
 .popular {margin-top:16px}
 .popular button {font-size:13px;border-radius:24px;padding:8px 12px;background:var(--tint)}
 .popular button:hover,.popular button[aria-pressed=true] {background:var(--heading);color:var(--inverse)}
-.bulletin,.showcase {padding-block:48px}
-.stories,.showcase {display:grid;gap:24px}
-.stories {grid-template-columns:repeat(3,1fr);margin-block:32px 8px}
-.story-photo,.portfolio {display:block;position:relative;overflow:hidden;border-radius:var(--radius);background:var(--surface)}
-.story-photo {aspect-ratio:1.45;margin-bottom:16px}
-.story-photo img,.portfolio img {width:100%;height:100%;object-fit:cover}
-.story-photo img {object-position:center 26%}
-.stories p,.showcase p {margin:0;line-height:1.65}
-#berita h3 {font-size:24px}
-.showcase {grid-template-columns: .9fr 1.1fr;align-items:center;gap:48px}
+.showcase {padding-block:48px;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:48px}
+.showcase p {margin:0;line-height:1.65}
+.portfolio {display:block;position:relative;overflow:hidden;border-radius:var(--radius);background:var(--surface)}
 .showcase h2 {margin-bottom:16px}
 .showcase .cta {margin-top:24px}
 .portfolio {aspect-ratio:1.74}
-.portfolio img {position:absolute;inset:0}
+.portfolio img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .portfolio img[aria-hidden=true] {opacity:0;transform:scale(1.045)}
 .samples {margin-top:16px;font-size:14px}
 .samples strong {margin-right:auto}
@@ -232,11 +219,11 @@ footer p {color:#d0e0d8;line-height:1.8}
 .samples img {display:block;width:66px;height:46px;object-fit:cover}
 .about-photo {width:100%;aspect-ratio:2.4;object-fit:cover;border-radius:14px;object-position:center 60%}
 @media(prefers-reduced-motion:no-preference) {
-  .portfolio img,.story-photo img,.samples img {transition:opacity .55s,transform .75s cubic-bezier(.22,.62,.3,1)}
-  .story-photo:hover img,.samples button:hover img {transform:scale(1.045)}
+  .portfolio img,.samples img {transition:opacity .55s,transform .75s cubic-bezier(.22,.62,.3,1)}
+  .samples button:hover img {transform:scale(1.045)}
 }
 @media(max-width:800px) {
-  .stories,.showcase {grid-template-columns:1fr;gap:32px}
+  .showcase {grid-template-columns:1fr;gap:32px}
   .samples strong {font-size:12px}
   .samples img {width:48px;height:44px}
   .popular {gap:4px}
@@ -258,11 +245,9 @@ footer p {color:#d0e0d8;line-height:1.8}
 .fare-info tr > :last-child {padding-right:8px}
 .panel[open] summary {color:var(--heading);background:var(--tint)}
 .panel summary {padding-inline:8px}
-.stories article {background:var(--surface);border-radius:var(--radius);padding:16px}
-.stories article h3 {line-height:1.3}
 #bantuan .lost {border-radius:12px}
 #bantuan a:not(.lost) {text-decoration:underline;text-underline-offset:4px}
 @media(max-width:800px) {
-  .stories,.showcase,.split,#info {gap:24px}
+  .showcase,.split,#info {gap:24px}
   .popular button {padding:8px}
 }

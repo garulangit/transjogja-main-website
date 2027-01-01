@@ -14,6 +14,8 @@ Situs informasi penumpang Trans Jogja dengan pencarian jalur dan halte, tarif, p
 - **Menyiapkan pembayaran** — bandingkan tarif, cek harga dan saldo awal empat kartu langganan, lalu lihat tempat pembeliannya.
 - **Mencari informasi layanan** — baca panduan transit dan ketentuan penumpang, unduh peta PDF, buka aplikasi, cek berita, atau hubungi layanan barang tertinggal.
 
+Pada pembaruan 2027, cari `bus 72` untuk melihat jalur berdasarkan nomor lambung. Kartu berita membuka halaman `/berita/<slug>`. Lihat [catatan perubahan](CHANGELOG.md).
+
 Data jalur tersimpan di dalam proyek. Untuk estimasi kedatangan bus, pilih **Tentang → Aplikasi Trans Jogja**.
 
 ## Instalasi
@@ -34,12 +36,12 @@ Buka alamat yang dicetak Vite, biasanya [localhost:5173](http://localhost:5173).
 | `npm ci` | Memasang versi dependensi sesuai `package-lock.json` |
 | `npm run dev` | Menjalankan server lokal dan memuat ulang perubahan |
 | `npm test` | Memeriksa putaran jalur, cakupan halte, dan pilihan transit |
-| `npm run build` | Membuat situs statis dalam `dist/` |
+| `npm run build` | Membuat situs statis dalam `dist/` dengan variabel `VITE_CMS_API_URL` sesuai target |
 | `npx vite preview` | Menayangkan hasil build secara lokal, biasanya di port 4173 |
 
 ## Navigasi
 
-**Beranda · Layanan · Rute · Berita · Komersial · Tentang**
+**Beranda · Layanan · Rute · Berita · Komersial · Karier · Tentang**
 
 **Layanan** menggabungkan panduan dan tarif dalam satu bagian di `/#layanan`. Tautan `/#tarif`, `/#panduan` dan `/#kartu` tetap dapat digunakan. **Rute** menuju pencarian di `/#jalur`. Satu-satunya submenu adalah **Tentang**, yang memuat Profil Perusahaan, Sejarah, Visi Misi, Bantuan, dan Aplikasi Trans Jogja.
 
@@ -61,7 +63,8 @@ Gulir dari Prambanan menuju Tugu. Di tengah perjalanan, tampilan mendekati jende
 | --- | --- |
 | [index.html](index.html), [main.jsx](main.jsx) | Metadata halaman, tema, navigasi aktif, dan urutan bagian |
 | [Scenery.jsx](Scenery.jsx), [scene.css](scene.css), [cabin.css](cabin.css) | Posisi bus, panorama, zoom, dan ayunan pegangan |
-| [ServiceInfo.jsx](ServiceInfo.jsx), [service.js](service.js) | Informasi penumpang, berita, kontak, dan footer |
+| [ServiceInfo.jsx](ServiceInfo.jsx), [service.js](service.js) | Informasi penumpang, konten bawaan, kontak, dan footer |
+| [News.jsx](News.jsx), [articles.js](articles.js) | Daftar dan detail berita, slug, integrasi konten terbit |
 | [Journey.jsx](Journey.jsx), [routes.js](routes.js) | Pencarian, detail perjalanan, dan perpindahan jalur |
 | [network.js](network.js), [sequences.js](sequences.js), [trial.js](trial.js) | Data halte, urutan perjalanan, dan arsip uji coba L2 |
 | [style.css](style.css), [service.css](service.css), [dropdown.css](dropdown.css) | Tata letak responsif, tema, tombol, dan panel |

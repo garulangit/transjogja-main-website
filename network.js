@@ -525,6 +525,20 @@ const points = [
   [538, 'Makam Santren', null, null],
 ]
 
-export const network = points.map(([index, name, lat, lon, transfer = false]) => ({
+const mapped = points.map(([index, name, lat, lon, transfer = false]) => ({
   id: 'p2-' + index, name, lat, lon, transfer,
 }))
+
+// Titik per arah pada peta 2027. Jangan hubungkan nama yang sama di sisi
+// jalan berbeda sebelum titik naik dan turun dipastikan oleh operator.
+const unlocated = [
+  ['dprd-ke-ngabean', 'DPRD DIY'],
+  ['dprd-ke-adisutjipto', 'DPRD DIY'],
+  ['pakualaman-ke-ngabean', 'Pakualaman'],
+  ['panti-rapih-ke-kridosono', 'Panti Rapih'],
+  ['korem-ke-kridosono', 'Korem'],
+]
+
+export const network = mapped.concat(unlocated.map(([id, name]) => ({
+  id, name, lat: null, lon: null, transfer: false,
+})))

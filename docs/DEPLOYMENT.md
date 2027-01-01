@@ -6,7 +6,7 @@ Target yang direncanakan adalah `https://transjogja.anindya.co.id/`. Konfirmasi 
 
 ## Siapkan versi produksi
 
-Dari direktori proyek yang berisi `package.json`, jalankan langkah berikut.
+Isi variabel build `VITE_CMS_API_URL` dengan alamat API publik FIMO yang sesuai. Jalankan perintah berikut dari direktori proyek.
 
 ```bash
 git rev-parse --short HEAD
@@ -32,6 +32,10 @@ Catat ID commit dan buka alamat pratinjau dari terminal. Ikuti [daftar uji](PENG
 Untuk hosting dengan panel berkas atau SFTP, bangun situs di komputer pengembang. Simpan salinan versi yang sedang berjalan. Unggah **isi** `dist/` ke direktori web khusus subdomain sehingga `index.html` berada tepat di akarnya. Unggah aset lebih dahulu, kemudian `index.html`. Server cukup menyajikan berkas statis melalui HTTPS.
 
 Jalur gambar, font, dan PDF diawali `/`. Jika situs harus disajikan dari subdirektori, sesuaikan konfigurasi Vite dan jalur absolut di JSX serta CSS terlebih dahulu.
+
+### Halaman berita
+
+Hosting harus menyajikan `/index.html` dengan status 200 untuk `/berita/*` tanpa mengganti URL. Aturan tersedia di [public/_redirects](../public/_redirects) untuk hosting yang mendukungnya. Uji pembukaan langsung dan pemuatan ulang `/berita/perubahan-rute-2027` di staging.
 
 ## Verifikasi dan pemulihan
 
